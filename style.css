@@ -7,8 +7,8 @@
   --colore-primario-scuro: #173f32;
   --colore-sfondo: #f5f2e9;
   --colore-testo: #202923;
---font-testo: Helvetica, Arial, sans-serif;
---font-titoli: "Gabriella", Georgia, serif;
+  --font-testo: Helvetica, Arial, sans-serif;
+  --font-titoli: "Gabriella", Georgia, serif;
 }
 
 * {
@@ -96,7 +96,6 @@ h3 {
   font-weight: 900;
   line-height: 1.2;
 }
-
 
 h1 {
   max-width: 18ch;
@@ -222,4 +221,44 @@ h3 {
   top: 1rem;
 }
 
-/* Qui aggiungeremo la media query durante la demo. */
+/* Galleria delle sedi (Swiper) */
+.galleria-sedi {
+  max-width: 54rem;
+  margin: 1.5rem 0 0;
+  border-radius: 0.75rem;
+  --swiper-navigation-color: var(--colore-primario);
+}
+
+.slide-sede {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #b7c0b7;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.slide-sede img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+}
+
+.slide-sede figcaption {
+  padding: 1.25rem;
+}
+
+.slide-sede figcaption p {
+  margin-bottom: 0;
+}
+
+.galleria-sedi .swiper-button-prev,
+.galleria-sedi .swiper-button-next {
+  top: 35%;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+}
