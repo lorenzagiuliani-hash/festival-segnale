@@ -34,7 +34,7 @@
         <div class="swiper-wrapper">
           <div class="swiper-slide">
             <figure class="slide-sede">
-              <img src="assets/luoghi/sede-centrale.jpg" alt="Sede centrale del Politecnico di Torino in corso Duca degli Abruzzi">
+              <img src="assets/luoghi/sede-centrale.jpg" alt="Facciata della sede centrale del Politecnico di Torino in corso Duca degli Abruzzi">
               <figcaption>
                 <h3>Sede centrale</h3>
                 <p>Corso Duca degli Abruzzi 24 — Officina Nord nel festival immaginario.</p>
@@ -43,7 +43,7 @@
           </div>
           <div class="swiper-slide">
             <figure class="slide-sede">
-              <img src="assets/luoghi/mirafiori.jpg" alt="Edificio della sede di Mirafiori del Politecnico di Torino">
+              <img src="assets/luoghi/mirafiori.jpg" alt="Facciata dell'edificio del Politecnico di Torino nella sede di Mirafiori">
               <figcaption>
                 <h3>Mirafiori</h3>
                 <p>Sede di Mirafiori — Corso Luigi Settembrini 178 — Cortile Comune nel festival immaginario.</p>
@@ -52,7 +52,7 @@
           </div>
           <div class="swiper-slide">
             <figure class="slide-sede">
-              <img src="assets/luoghi/politecnico-valentino.jpg" alt="Cortile interno del Castello del Valentino, sede del Politecnico di Torino">
+              <img src="assets/luoghi/politecnico-valentino.jpg" alt="Facciata del Castello del Valentino, sede del Politecnico di Torino">
               <figcaption>
                 <h3>Politecnico Valentino</h3>
                 <p>Politecnico al Valentino — Viale Mattioli 39 — Spazio Forma nel festival immaginario.</p>
@@ -115,6 +115,17 @@
       navigation: {
         prevEl: '.swiper-button-prev',
         nextEl: '.swiper-button-next'
+      },
+      keyboard: {
+        enabled: true,
+        onlyInViewport: true
+      },
+      a11y: {
+        prevSlideMessage: 'Foto precedente',
+        nextSlideMessage: 'Foto successiva',
+        firstSlideMessage: 'Questa è la prima foto',
+        lastSlideMessage: "Questa è l'ultima foto",
+        slideLabelMessage: 'Foto {{index}} di {{slidesLength}}'
       }
     });
   </script>

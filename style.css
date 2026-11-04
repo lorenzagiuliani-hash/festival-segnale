@@ -263,6 +263,12 @@ h3 {
   background: #ffffff;
 }
 
+.galleria-sedi .swiper-button-prev:focus-visible,
+.galleria-sedi .swiper-button-next:focus-visible {
+  outline: 3px solid var(--colore-testo);
+  outline-offset: 3px;
+}
+
 .fonti-foto {
   max-width: 54rem;
   color: #46564b;
