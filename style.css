@@ -1,3 +1,6 @@
+/* Segnale: identità visiva pop, fondo verde scuro, testi bianchi e accento lime. */
+
+/* Scelte comuni: ogni regola usa var() per richiamarne il valore. */
 :root {
   --colore-primario: #12372a;
   --colore-primario-scuro: #0b241b;
@@ -45,11 +48,21 @@ a:focus-visible {
   margin: 0 auto;
 }
 
-/* Intestazione: verde più scuro, striscia lime */
+/* Intestazione sticky: resta in alto durante lo scorrimento */
 .site-header {
-  padding: 1.25rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 0;
   background: var(--colore-primario-scuro);
   border-bottom: 6px solid var(--colore-accento);
+}
+
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
 .brand {
@@ -71,24 +84,43 @@ a:focus-visible {
   font-weight: normal;
 }
 
+/* Menu: in colonna sotto 600 px, in riga da 600 px */
 nav {
-  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
 }
 
 nav a {
-  display: inline-block;
-  margin-right: 1rem;
-  padding: 0.25rem 0;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
   color: var(--colore-testo);
   font-weight: bold;
 }
 
 nav a[aria-current="page"] {
-  padding: 0.25rem 0.85rem;
-  border-radius: 999px;
   background: var(--colore-accento);
   color: var(--colore-primario);
   text-decoration: none;
+}
+
+@media (min-width: 600px) {
+  .site-header {
+    padding: 1rem 0;
+  }
+
+  .site-header .container {
+    align-items: center;
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
 }
 
 .intro {
@@ -234,7 +266,7 @@ h3 {
   position: absolute;
   top: -6rem;
   left: 1rem;
-  z-index: 20;
+  z-index: 200;
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
   background: var(--colore-accento);
@@ -285,14 +317,22 @@ h3 {
   top: 35%;
   width: 2.75rem;
   height: 2.75rem;
-  border: 3px solid var(--colore-primario);
-  border-radius: 50%;
-  background: var(--colore-accento);
+  border: 0;
+  background: transparent;
+  color: var(--colore-primario);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.galleria-sedi .swiper-button-prev:hover,
+.galleria-sedi .swiper-button-next:hover {
+  color: var(--colore-accento);
 }
 
 .galleria-sedi .swiper-button-prev:focus-visible,
 .galleria-sedi .swiper-button-next:focus-visible {
-  outline: 3px solid var(--colore-testo);
+  color: var(--colore-accento);
+  outline: 3px solid var(--colore-accento);
   outline-offset: 3px;
 }
 
