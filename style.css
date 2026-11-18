@@ -405,3 +405,68 @@ h3 {
 .stato-errore {
   border-style: dashed;
 }
+/* Meteo a Torino adesso */
+.meteo {
+  max-width: 54rem;
+  padding: 1.25rem;
+  border: var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--colore-scheda);
+}
+
+.meteo-nota {
+  margin-top: 0;
+  color: var(--colore-secondario);
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.meteo-stato {
+  font-weight: bold;
+}
+
+.meteo-stato.stato-errore {
+  padding: 0.75rem 1rem;
+  border: 3px dashed var(--colore-accento);
+  border-radius: 0.5rem;
+}
+
+.meteo-dati {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (min-width: 600px) {
+  .meteo-dati {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.meteo-dati div {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--colore-primario);
+}
+
+.meteo-dati dt {
+  color: var(--colore-secondario);
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.meteo-dati dd {
+  margin: 0.25rem 0 0;
+  color: var(--colore-accento);
+  font-family: var(--font-titoli);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.meteo-fonte {
+  margin-bottom: 0;
+  color: var(--colore-secondario);
+  font-size: 0.875rem;
+}
