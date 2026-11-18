@@ -392,3 +392,16 @@ h3 {
   font-size: 1.125rem;
   font-weight: 600;
 }
+/* Messaggi di stato: caricamento, nessun evento, errore */
+.stato {
+  max-width: 54rem;
+  padding: 1rem 1.25rem;
+  border: var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--colore-scheda);
+  font-weight: bold;
+}
+
+.stato-errore {
+  border-style: dashed;
+}
