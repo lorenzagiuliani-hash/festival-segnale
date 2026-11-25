@@ -284,7 +284,7 @@ h3 {
   margin: 1.5rem 0 0;
   border-radius: var(--raggio);
   --swiper-navigation-color: var(--colore-primario);
-  --swiper-navigation-size: 1.25rem;
+  --swiper-navigation-size: 2rem;
 }
 
 .slide-sede {
@@ -312,6 +312,7 @@ h3 {
   margin-bottom: 0;
 }
 
+/* Frecce della galleria: solo la freccia, verde scuro; lime al passaggio del mouse */
 .galleria-sedi .swiper-button-prev,
 .galleria-sedi .swiper-button-next {
   top: 35%;
@@ -392,7 +393,8 @@ h3 {
   font-size: 1.125rem;
   font-weight: 600;
 }
-/* Messaggi di stato: caricamento, nessun evento, errore */
+
+/* Messaggi di stato del Programma: caricamento, nessun evento, errore */
 .stato {
   max-width: 54rem;
   padding: 1rem 1.25rem;
@@ -405,6 +407,7 @@ h3 {
 .stato-errore {
   border-style: dashed;
 }
+
 /* Meteo a Torino adesso */
 .meteo {
   max-width: 54rem;
@@ -466,6 +469,57 @@ h3 {
 }
 
 .meteo-fonte {
+  margin-bottom: 0;
+  color: var(--colore-secondario);
+  font-size: 0.875rem;
+}
+
+/* Notizie da Torino */
+.notizie {
+  max-width: 54rem;
+  padding: 1.25rem;
+  border: var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--colore-scheda);
+}
+
+.notizie-stato {
+  margin-top: 0;
+  font-weight: bold;
+}
+
+.notizie-stato.stato-errore {
+  padding: 0.75rem 1rem;
+  border: 3px dashed var(--colore-accento);
+  border-radius: 0.5rem;
+}
+
+.elenco-notizie {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elenco-notizie li {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--colore-primario);
+}
+
+.notizia-data {
+  margin: 0 0 0.25rem;
+  color: var(--colore-secondario);
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.elenco-notizie a {
+  font-weight: bold;
+}
+
+.notizie-fonte {
   margin-bottom: 0;
   color: var(--colore-secondario);
   font-size: 0.875rem;
