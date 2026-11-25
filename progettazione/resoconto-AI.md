@@ -15,3 +15,21 @@ Chatbot usato: Claude. Ho lavorato una richiesta alla volta, con un commit dopo 
 
 - **La cartella del sito non era più collegata a Git** (VS Code proponeva "Initialize Repository"). Ho clonato di nuovo la repository da GitHub e ci ho copiato i file aggiornati con la cartella `dati/`, poi ho lavorato solo nella cartella clonata.
 - Non sapevo dove trovare lo stato 200
+
+
+## Sessione 2 · 25 novembre
+
+- **CSV:** ho chiesto di convertire `eventi.json` e `sedi.json` in `dati/eventi.csv` e `dati/sedi.csv`. Ho controllato che ci fossero 6 eventi e 3 sedi con i nomi dei campi nella prima riga, e li ho copiati nella cartella `dati` con il Finder.
+- **Foglio Google:** ho importato i CSV nel foglio «Segnale — dati» senza convertire il testo in numeri e date, ho eliminato la scheda vuota e ho pubblicato le schede `eventi` e `sedi` in CSV.
+- **Programma dal foglio:** ho chiesto di modificare `programma.js` perché leggesse i due indirizzi CSV con Papa Parse da CDN. Ho usato il codice proposto, che confronta `sede_id` e `id` come testo e segnala un errore se la risposta non è un CSV. Ho verificato che le 6 schede comparissero con il nome della sede.
+- **Notizie da Torino (facoltativo):** ho aggiunto la scheda `notizie` con la formula `IMPORTFEED` del feed di ANSA Piemonte e l'ho pubblicata in CSV. Ho chiesto una sezione nella Home con al massimo cinque notizie, data in italiano, titolo collegato all'articolo e fonte, in un file separato `notizie.js`.
+- **Verifiche:** nome di una sede cambiato nel foglio (cambiato nelle schede senza commit), `sede_id` inesistente («Sede da definire»), righe degli eventi tagliate («Nessun evento in programma.»), indirizzo degli eventi e delle notizie sbagliato nel codice (messaggio d'errore solo nella sezione interessata). Ho ripristinato ogni volta foglio e file.
+- **Scheda dati:** ho aggiornato `dati/SCHEMA.md` con chi aggiorna i dati (dal foglio, senza commit) e cosa legge ora la pagina.
+
+### Problemi e soluzioni
+
+- **Importazione del CSV:** la prima volta ho scelto «Crea nuovo foglio di lavoro» e il CSV è finito in un file separato. L'ho rifatta con «Inserisci uno o più nuovi fogli».
+- **Formula delle notizie:** compariva `#VALUE!` perché Google chiedeva il permesso di leggere dati esterni. Ho cliccato «Consenti accesso» e le notizie sono comparse.
+- **Formato della data delle notizie:** la data arriva come `Sun, 22 Nov 2026 22:30:28 +0100`. Ho controllato il foglio e ho chiesto di adattare il codice perché la mostrasse in italiano.
+- **Nomi dei file:** il resoconto si chiamava `resoconto-AI.md`. L'ho rinominato `resoconto-ai.md` con `git mv`, perché su GitHub maiuscole e minuscole contano.
+- **Notizie non recenti:** il foglio mostra notizie di qualche giorno prima, perché Google conserva una copia del feed. Come indicato nella consegna, non è un errore.
