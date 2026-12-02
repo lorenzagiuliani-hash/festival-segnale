@@ -1,27 +1,7 @@
-// Programma di Segnale: costruisce le schede degli eventi dal foglio Google pubblicato (CSV)
-
-// Indirizzi CSV delle schede pubblicate del foglio «Segnale — dati»
-const indirizzoEventi = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSJCw6YqYLcOX2njX43X0Q1mttfkl-gm4yw_zTQ0WgOe45cIRrIwuaQNzZngwy6G9GuZ5mYc0otYu6x/pub?gid=215475171&single=true&output=csv';
-const indirizzoSedi = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSJCw6YqYLcOX2njX43X0Q1mttfkl-gm4yw_zTQ0WgOe45cIRrIwuaQNzZngwy6G9GuZ5mYc0otYu6x/pub?gid=1819541102&single=true&output=csv';
+// Programma di Segnale: costruisce le schede degli eventi dalle tabelle Supabase «eventi» e «sedi»
 
 const griglia = document.getElementById('griglia-eventi');
 const stato = document.getElementById('stato-programma');
-
-// Legge un CSV pubblicato e lo trasforma in un elenco di oggetti, come i JSON di prima
-async function leggiCsv(indirizzo) {
-  const risposta = await fetch(indirizzo);
-  if (!risposta.ok) {
-    throw new Error('Foglio non disponibile: ' + indirizzo);
-  }
-  const testo = await risposta.text();
-  const risultato = Papa.parse(testo, { header: true, skipEmptyLines: 'greedy' });
-
-  // Se la scheda non è pubblicata, Google risponde con una pagina web invece che con un CSV
-  if (!risultato.meta.fields || !risultato.meta.fields.includes('id')) {
-    throw new Error('La risposta non è un CSV con i campi attesi: ' + indirizzo);
-  }
-  return risultato.data;
-}
 
 // "2026-06-12" → "Venerdì 12 giugno"
 function formattaData(data) {
@@ -44,8 +24,8 @@ function crea(tag, classe, testo) {
 
 // Costruisce la scheda di un evento, con lo stesso HTML delle schede di prima
 function creaScheda(evento, sedi) {
-  // Nel CSV ogni valore è testo: confronto "1" con "1", togliendo eventuali spazi
-  const sede = sedi.find((s) => String(s.id).trim() === String(evento.sede_id).trim());
+  // Da Supabase id e sede_id arrivano già come numeri
+  const sede = sedi.find((s) => s.id === evento.sede_id);
   const nomeSede = sede ? sede.nome : 'Sede da definire';
 
   const scheda = crea('article', 'event-card');
@@ -73,8 +53,8 @@ function creaScheda(evento, sedi) {
 async function caricaProgramma() {
   try {
     const [eventi, sedi] = await Promise.all([
-      leggiCsv(indirizzoEventi),
-      leggiCsv(indirizzoSedi)
+      leggiTabella('eventi'),
+      leggiTabella('sedi')
     ]);
 
     if (eventi.length === 0) {
