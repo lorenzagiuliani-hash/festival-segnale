@@ -33,3 +33,22 @@ Chatbot usato: Claude. Ho lavorato una richiesta alla volta, con un commit dopo 
 - **Formato della data delle notizie:** la data arriva come `Sun, 22 Nov 2026 22:30:28 +0100`. Ho controllato il foglio e ho chiesto di adattare il codice perché la mostrasse in italiano.
 - **Nomi dei file:** il resoconto si chiamava `resoconto-AI.md`. L'ho rinominato `resoconto-ai.md` con `git mv`, perché su GitHub maiuscole e minuscole contano.
 - **Notizie non recenti:** il foglio mostra notizie di qualche giorno prima, perché Google conserva una copia del feed. Come indicato nella consegna, non è un errore.
+
+
+## Sessione 3 · 2 dicembre
+
+- **Progetto Supabase:** ho creato l'organizzazione e il progetto «segnale» con il piano gratuito e una regione europea, lasciando senza spunta il permesso automatico alle nuove tabelle e attivando la Row Level Security automatica.
+- **CSV:** ho chiesto di preparare `sedi.csv` partendo da quello dello ZIP, mantenendo il nome della mia sede 2 («Spazio Forma — Politecnico al Valentino») e controllando che i percorsi delle foto coincidessero con i file in `assets/luoghi/`. Per gli eventi ho usato il mio `eventi.csv`.
+- **Tabelle:** la prima tabella `sedi` creata dal pannello era rimasta vuota e senza le colonne giuste. Ho chiesto un comando SQL che creasse `sedi` ed `eventi` con i tipi richiesti (`int8`, `float8`, `text`), le chiavi primarie, la chiave esterna `sede_id → sedi.id` e la Row Level Security, poi ho importato i CSV: prima `sedi` (3 righe), poi `eventi` (6 righe).
+- **Regole e permessi:** ho aggiunto con l'SQL Editor la regola «Enable read access for all users» su entrambe le tabelle e i permessi `grant select … to anon`.
+- **Programma:** ho chiesto di sostituire Papa Parse con `supabase-js` da CDN e di mettere indirizzo e publishable key in un file `database.js`. Il resto del Programma è rimasto uguale; ora `id` e `sede_id` arrivano come numeri.
+- **Info e luoghi:** ho chiesto di generare galleria e schede delle sedi dalle tabelle in un file `sedi.js`, con gli eventi di ogni sede e i messaggi di stato. Swiper ora parte dopo l'arrivo dei dati.
+- **Mappa Leaflet (facoltativo):** ho chiesto di sostituire la mappa uMap con una mappa Leaflet con un indicatore per sede, creato da latitudine e longitudine dopo l'arrivo dei dati, con l'altezza del contenitore nel CSS e la citazione di OpenStreetMap. Ho controllato che i tre indicatori fossero sulle sedi giuste.
+- **Verifiche:** nome di una sede cambiato dal pannello (cambiato subito in entrambe le pagine), `sede_id` inesistente (rifiutato dalla chiave esterna), regola di lettura eliminata («Nessun evento in programma.»), publishable key sbagliata (messaggi d'errore, meteo funzionante), galleria con tutte le sedi.
+
+### Problemi e soluzioni
+
+- **Tabella creata vuota:** avevo salvato la tabella prima di importare il CSV. Ho risolto creando le tabelle con un comando SQL e importando poi i dati.
+- **Pagina senza stile:** avevo sostituito tutto `style.css` con le poche righe nuove invece di aggiungerle in fondo. Ho rimesso il file completo.
+- **Mappa uMap con errore 403 nell'anteprima di VS Code:** il browser interno di VS Code viene bloccato da uMap; in Chrome con Live Preview funzionava. Poi l'ho sostituita con Leaflet.
+- **Chiavi:** ho dato all'AI solo l'indirizzo del progetto e la publishable key, mai la secret key.
