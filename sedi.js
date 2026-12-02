@@ -1,8 +1,10 @@
-// Info e luoghi: galleria e schede delle sedi generate dalle tabelle Supabase «sedi» ed «eventi»
+// Info e luoghi: galleria, mappa e schede delle sedi generate dalle tabelle Supabase «sedi» ed «eventi»
 
 const statoGalleria = document.getElementById('stato-galleria');
 const galleria = document.getElementById('galleria');
 const slideSedi = document.getElementById('slide-sedi');
+const statoMappa = document.getElementById('stato-mappa');
+const contenitoreMappa = document.getElementById('mappa-leaflet');
 const statoSchede = document.getElementById('stato-schede');
 const schedeSedi = document.getElementById('schede-sedi');
 
@@ -78,6 +80,53 @@ function creaScheda(sede, eventi) {
   return scheda;
 }
 
+// Mappa Leaflet: un indicatore per ogni sede, da latitudine e longitudine.
+// Si crea solo dopo l'arrivo dei dati; Leaflet vuole [latitudine, longitudine], in quest'ordine.
+function creaMappa(sedi) {
+  const sediConCoordinate = sedi.filter(
+    (sede) => typeof sede.latitudine === 'number' && typeof sede.longitudine === 'number'
+  );
+
+  if (sediConCoordinate.length === 0) {
+    statoMappa.textContent = 'Nessuna sede con coordinate da mostrare sulla mappa.';
+    return;
+  }
+
+  // Il contenitore deve essere visibile prima di creare la mappa, altrimenti Leaflet non ne conosce le misure
+  statoMappa.hidden = true;
+  contenitoreMappa.hidden = false;
+
+  const mappa = L.map(contenitoreMappa, { scrollWheelZoom: false });
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(mappa);
+
+  const punti = [];
+
+  sediConCoordinate.forEach((sede) => {
+    const posizione = [sede.latitudine, sede.longitudine];
+    punti.push(posizione);
+
+    const fumetto = document.createElement('div');
+    fumetto.append(
+      crea('strong', '', sede.luogo),
+      document.createElement('br'),
+      document.createTextNode(sede.nome),
+      document.createElement('br'),
+      document.createTextNode(sede.indirizzo)
+    );
+
+    L.marker(posizione, { title: sede.luogo, alt: sede.luogo })
+      .addTo(mappa)
+      .bindPopup(fumetto);
+  });
+
+  // Inquadra tutte le sedi
+  mappa.fitBounds(punti, { padding: [40, 40] });
+}
+
 // Swiper si avvia solo dopo che le slide sono state create
 function avviaGalleria() {
   new Swiper('.galleria-sedi', {
@@ -110,6 +159,7 @@ async function caricaSedi() {
 
     if (sedi.length === 0) {
       statoGalleria.textContent = 'Nessuna sede disponibile.';
+      statoMappa.textContent = 'Nessuna sede disponibile.';
       statoSchede.textContent = 'Nessuna sede disponibile.';
       return;
     }
@@ -125,10 +175,14 @@ async function caricaSedi() {
 
     statoSchede.hidden = true;
     schedeSedi.hidden = false;
+
+    creaMappa(sedi);
   } catch (errore) {
     console.error(errore);
     statoGalleria.textContent = 'Le sedi non sono disponibili in questo momento.';
     statoGalleria.classList.add('stato-errore');
+    statoMappa.textContent = 'La mappa non è disponibile in questo momento.';
+    statoMappa.classList.add('stato-errore');
     statoSchede.textContent = 'Le sedi non sono disponibili in questo momento.';
     statoSchede.classList.add('stato-errore');
   }

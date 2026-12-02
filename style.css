@@ -552,3 +552,26 @@ h3 {
   color: var(--colore-secondario);
   font-size: 0.875rem;
 }
+/* Mappa Leaflet delle sedi: senza un'altezza il contenitore non si vede */
+.mappa-leaflet {
+  width: 100%;
+  height: 360px;
+  border: var(--bordo);
+  border-radius: var(--raggio);
+}
+
+@media (min-width: 768px) {
+  .mappa-leaflet {
+    height: 480px;
+  }
+}
+
+/* Dentro la mappa i fumetti e la citazione hanno fondo bianco: testo e link scuri per leggerli bene */
+.leaflet-container {
+  font-family: var(--font-testo);
+}
+
+.leaflet-container a,
+.leaflet-popup-content {
+  color: var(--colore-primario);
+}
