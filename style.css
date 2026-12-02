@@ -343,7 +343,7 @@ h3 {
   font-size: 0.875rem;
 }
 
-/* Mappa e indirizzi */
+/* Mappa e schede delle sedi */
 .mappa-contenitore {
   max-width: 54rem;
   margin-top: 1.5rem;
@@ -378,7 +378,7 @@ h3 {
   }
 }
 
-.indirizzi-sedi li {
+.indirizzi-sedi > li {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -394,7 +394,35 @@ h3 {
   font-weight: 600;
 }
 
-/* Messaggi di stato del Programma: caricamento, nessun evento, errore */
+/* Schede delle sedi: nome nel festival ed eventi ospitati */
+.sede-nome {
+  color: var(--colore-accento);
+  font-weight: bold;
+}
+
+.sede-eventi-titolo {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--colore-secondario);
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.sede-eventi {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+}
+
+.sede-eventi li::marker {
+  color: var(--colore-accento);
+}
+
+.sede-nessun-evento {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* Messaggi di stato: caricamento, nessun dato, errore */
 .stato {
   max-width: 54rem;
   padding: 1rem 1.25rem;

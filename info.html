@@ -33,36 +33,10 @@
     <section class="content-section" aria-labelledby="titolo-sedi">
       <h2 id="titolo-sedi">Scoprire le sedi</h2>
 
-      <div class="swiper galleria-sedi">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide">
-            <figure class="slide-sede">
-              <img src="assets/luoghi/sede-centrale.jpg" alt="Facciata della sede centrale del Politecnico di Torino in corso Duca degli Abruzzi">
-              <figcaption>
-                <h3>Sede centrale</h3>
-                <p>Corso Duca degli Abruzzi 24 — Officina Nord nel festival immaginario.</p>
-              </figcaption>
-            </figure>
-          </div>
-          <div class="swiper-slide">
-            <figure class="slide-sede">
-              <img src="assets/luoghi/mirafiori.jpg" alt="Facciata dell'edificio del Politecnico di Torino nella sede di Mirafiori">
-              <figcaption>
-                <h3>Mirafiori</h3>
-                <p>Sede di Mirafiori — Corso Luigi Settembrini 178 — Cortile Comune nel festival immaginario.</p>
-              </figcaption>
-            </figure>
-          </div>
-          <div class="swiper-slide">
-            <figure class="slide-sede">
-              <img src="assets/luoghi/politecnico-valentino.jpg" alt="Facciata del Castello del Valentino, sede del Politecnico di Torino">
-              <figcaption>
-                <h3>Politecnico Valentino</h3>
-                <p>Politecnico al Valentino — Viale Mattioli 39 — Spazio Forma nel festival immaginario.</p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
+      <p id="stato-galleria" class="stato" role="status">Caricamento delle sedi…</p>
+
+      <div id="galleria" class="swiper galleria-sedi" hidden>
+        <div id="slide-sedi" class="swiper-wrapper"></div>
         <button class="swiper-button-prev" type="button" aria-label="Foto precedente"></button>
         <button class="swiper-button-next" type="button" aria-label="Foto successiva"></button>
       </div>
@@ -87,24 +61,9 @@
         </p>
       </div>
 
-      <h3>Indirizzi delle sedi</h3>
-      <ul class="indirizzi-sedi">
-        <li>
-          <strong>Sede centrale</strong>
-          <span>Corso Duca degli Abruzzi 24, Torino</span>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Duca+degli+Abruzzi+24,+Torino">Indicazioni per la Sede centrale</a>
-        </li>
-        <li>
-          <strong>Politecnico al Valentino</strong>
-          <span>Viale Mattioli 39, Torino</span>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Viale+Mattioli+39,+Torino">Indicazioni per il Politecnico al Valentino</a>
-        </li>
-        <li>
-          <strong>Sede di Mirafiori</strong>
-          <span>Corso Luigi Settembrini 178, Torino</span>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Luigi+Settembrini+178,+Torino">Indicazioni per la sede di Mirafiori</a>
-        </li>
-      </ul>
+      <h3>Le sedi e i loro eventi</h3>
+      <p id="stato-schede" class="stato" role="status">Caricamento delle sedi…</p>
+      <ul id="schede-sedi" class="indirizzi-sedi" hidden></ul>
     </section>
 
     <section class="content-section" aria-labelledby="titolo-meteo">
@@ -139,27 +98,9 @@
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
-  <script>
-    const galleria = new Swiper('.galleria-sedi', {
-      slidesPerView: 1,
-      spaceBetween: 16,
-      navigation: {
-        prevEl: '.swiper-button-prev',
-        nextEl: '.swiper-button-next'
-      },
-      keyboard: {
-        enabled: true,
-        onlyInViewport: true
-      },
-      a11y: {
-        prevSlideMessage: 'Foto precedente',
-        nextSlideMessage: 'Foto successiva',
-        firstSlideMessage: 'Questa è la prima foto',
-        lastSlideMessage: "Questa è l'ultima foto",
-        slideLabelMessage: 'Foto {{index}} di {{slidesLength}}'
-      }
-    });
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="database.js"></script>
+  <script src="sedi.js"></script>
   <script src="meteo.js"></script>
 </body>
 </html>
